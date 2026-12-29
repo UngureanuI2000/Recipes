@@ -1,0 +1,21 @@
+services:
+  rabbitmq:
+    build: .
+    hostname: rabbitmq
+    environment:
+      RABBITMQ_CONFIG_FILES: /etc/rabbitmq/conf.d
+      RABBITMQ_DEFAULT_USER: dev
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEV_PASSWORD:?Set RABBITMQ_DEV_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:8883:8883"
+      - "127.0.0.1:5671:5671"
+      - "127.0.0.1:15671:15671"
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+      - ./rabbitmq.conf:/etc/rabbitmq/conf.d/90-local.conf:ro
+      - ./certs/ca.crt:/etc/rabbitmq/tls/ca.crt:ro
+      - ./certs/server.crt:/etc/rabbitmq/tls/server.crt:ro
+      - ./certs/server.key:/etc/rabbitmq/tls/server.key:ro
+
+volumes:
+  rabbitmq-data:
